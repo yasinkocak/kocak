@@ -28,31 +28,32 @@ export default function DimensionOverlay({ open, onClose }: { open: boolean; onC
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="relative flex h-[78vh] w-[92vw] max-w-4xl flex-col justify-between overflow-hidden rounded-lg border border-[#00f0ff]/30 bg-[#0b0b10] p-6 shadow-[0_0_80px_rgba(0,240,255,0.15)] sm:p-10">
+      <div className="relative flex h-[78vh] w-[92vw] max-w-4xl flex-col justify-between overflow-hidden rounded-lg border border-[#00f0ff]/30 bg-[#0b0b10] p-6 shadow-[0_0_80px_rgba(0,240,255,0.15)] sm:p-10 max-sm:h-auto max-sm:max-h-[calc(100dvh-2rem)] max-sm:p-5 short:h-[calc(100dvh-1rem)] short:p-4">
         <div className="laser-grid absolute inset-0 opacity-40" aria-hidden />
 
-        <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="relative z-10 flex items-center justify-between gap-3 border-b border-white/10 pb-4 short:pb-2">
           <div className="hud-mono flex items-center gap-2.5 text-white">
             <span className="h-2 w-2 animate-ping rounded-full bg-[#00f0ff]" />
-            <span className="text-xs font-bold tracking-widest sm:text-sm">
+            <span className="text-xs font-bold tracking-widest sm:text-sm max-sm:text-[10px]">
               TRANS-STRATUM DESCENT // LAYER 02 OF ∞
             </span>
           </div>
           <button
             ref={closeButton}
             type="button"
-            className="hud-mono rounded border border-white/20 bg-white/5 px-3.5 py-1.5 text-white/70 transition-all hover:border-[#00f0ff] hover:text-white"
+            className="hud-mono shrink-0 pointer-coarse:py-3 rounded border border-white/20 bg-white/5 px-3.5 py-1.5 text-white/70 transition-all hover:border-[#00f0ff] hover:text-white"
             onClick={onClose}
           >
-            [ ESC / COLLAPSE SINGULARITY ]
+            <span className="pointer-coarse:hidden">[ ESC / COLLAPSE SINGULARITY ]</span>
+            <span className="hidden pointer-coarse:inline">[ CLOSE ]</span>
           </button>
         </div>
 
-        <div className="relative z-10 my-6 flex flex-1 flex-col items-center justify-center overflow-hidden text-center">
+        <div className="relative z-10 my-6 flex min-h-0 flex-1 flex-col items-center overflow-hidden text-center max-sm:overflow-y-auto short:overflow-y-auto [justify-content:safe_center] *:shrink-0 max-sm:my-4 short:my-2">
           <div className="hud-mono mb-2 text-xs tracking-widest text-[#00f0ff]">
             HYPER-DIMENSIONAL APERTURE SYNCHRONIZED
           </div>
-          <h2 id="dimension-title" className="mb-4 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h2 id="dimension-title" className="mb-4 text-2xl font-extrabold tracking-tight text-white sm:text-4xl max-sm:text-lg max-sm:text-balance short:mb-2 short:text-xl">
             RECURSIVE ECHOES: 1994 → 2027 → ∞
           </h2>
           <p className="mb-6 max-w-xl font-mono text-xs leading-relaxed text-white/60 sm:text-sm sm:leading-5">
@@ -61,8 +62,8 @@ export default function DimensionOverlay({ open, onClose }: { open: boolean; onC
             between pure archival memory and post-synthetic computing dissolves.
           </p>
 
-          <div className="relative my-2 flex h-56 w-56 items-center justify-center" aria-hidden>
-            <div className="absolute inset-0 animate-ping rounded-full border border-[#00f0ff]/20 [animation-duration:2.5s]" />
+          <div className="relative my-2 flex h-56 w-56 items-center justify-center max-sm:my-0 max-sm:[zoom:0.65] [@media(max-height:600px)]:hidden" aria-hidden>
+            <div className="absolute inset-0 animate-ping rounded-full border border-[#00f0ff]/20 [animation-duration:2.5s] max-sm:animate-none" />
             <div className="flex h-48 w-48 animate-spin items-center justify-center rounded-full border border-dashed border-cyan-400/40 [animation-duration:16s]">
               <div className="flex h-36 w-36 animate-spin items-center justify-center rounded-full border border-[#9d4edd]/50 [animation-direction:reverse] [animation-duration:10s]">
                 <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-white/60">
@@ -74,12 +75,12 @@ export default function DimensionOverlay({ open, onClose }: { open: boolean; onC
             </div>
           </div>
 
-          <div className="hud-mono mt-4 text-[9px] tracking-widest text-white/40">
+          <div className="hud-mono mt-4 text-[9px] tracking-widest text-white/40 max-sm:mt-2">
             INTERFERENCE PATTERN: OPTICAL CHROMATIC HARMONIC #0294
           </div>
         </div>
 
-        <div className="hud-mono relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-[9px]">
+        <div className="hud-mono relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-[9px] short:hidden">
           <span className="text-white/60">SUB-CARRIER: QUANTUM_ENTANGLED_IPV9</span>
           <span className="text-[#00f0ff]">LATENCY: 0.0004ms (SUPERCONDUCTING)</span>
           <span className="text-white/60">ANCHOR: 41.0082° N, 28.9784° E</span>

@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${jetBrainsMono.variable}`}>
-      <body className="relative flex h-dvh w-screen flex-col justify-between overflow-hidden bg-[#08080a] p-6 sm:p-10 md:p-12">
+      <body className="relative flex h-dvh w-screen flex-col justify-between overflow-hidden bg-[#08080a] p-4 sm:p-10 md:p-12 short:p-4">
         {children}
       </body>
     </html>

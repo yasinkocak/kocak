@@ -70,20 +70,20 @@ export default function Portal({ onOpen }: { onOpen: () => void }) {
       <div className="hud-ring-1" />
       <div className="hud-ring-2" />
       <div className="hud-ring-3" />
-      <div className="hud-mono pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 text-[7px] tracking-widest text-[#ffb703]/80">
+      <div className="portal-aperture-label hud-mono pointer-events-none absolute -top-3 whitespace-nowrap left-1/2 -translate-x-1/2 text-[7px] tracking-widest text-[#ffb703]/80">
         [ 360° APERTURE ]
       </div>
       <div className="portal-donut-body flex items-center justify-center">
         <div className="nested-horizon">
           <canvas ref={ref} className="portal-canvas-bg" width={SIZE} height={SIZE} />
-          <div className="recursive-circle h-28 w-28 border-[#9d4edd]/40" />
-          <div className="recursive-circle h-20 w-20 border-dashed border-[#ffb703]/60" />
-          <div className="recursive-circle h-12 w-12 border-[#c77dff]/70" />
+          <div className="recursive-circle h-28 w-28 max-sm:h-16 max-sm:w-16 short:h-16 short:w-16 border-[#9d4edd]/40" />
+          <div className="recursive-circle h-20 w-20 max-sm:h-11 max-sm:w-11 short:h-11 short:w-11 border-dashed border-[#ffb703]/60" />
+          <div className="recursive-circle h-12 w-12 max-sm:h-7 max-sm:w-7 short:h-7 short:w-7 border-[#c77dff]/70" />
           <div className="relative z-10 flex flex-col items-center justify-center">
-            <span className="font-mono text-[9px] font-extrabold tracking-tighter text-[#ffb703] [filter:drop-shadow(0_4px_3px_rgb(0_0_0/0.07))_drop-shadow(0_2px_2px_rgb(0_0_0/0.06))]">
+            <span className="whitespace-nowrap font-mono text-[9px] max-sm:text-[7px] short:text-[7px] font-extrabold tracking-tighter text-[#ffb703] [filter:drop-shadow(0_4px_3px_rgb(0_0_0/0.07))_drop-shadow(0_2px_2px_rgb(0_0_0/0.06))]">
               ANNO 2027
             </span>
-            <span className="font-mono text-[6px] font-semibold tracking-widest text-[#c77dff]">
+            <span className="font-mono text-[6px] max-sm:text-[5px] short:text-[5px] font-semibold tracking-widest text-[#c77dff]">
               PORTAL.EXE
             </span>
           </div>

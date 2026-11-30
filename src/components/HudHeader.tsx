@@ -37,15 +37,15 @@ export default function HudHeader() {
   }, []);
 
   return (
-    <header className="relative z-40 flex w-full flex-wrap items-start justify-between gap-4">
+    <header className="relative z-40 flex w-full flex-wrap items-start justify-between gap-4 max-sm:gap-2">
       <div className="flex items-center gap-3">
-        <div className="telemetry-tag flex items-center gap-2 border-[#9d4edd]/30">
+        <div className="telemetry-tag flex items-center gap-2 border-[#9d4edd]/30 max-sm:px-2">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ffb703] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ffb703]" />
           </span>
-          <span className="hud-mono font-bold tracking-widest text-white">
-            kocak.io // archive node [0x9F4]
+          <span className="hud-mono font-bold tracking-widest whitespace-nowrap text-white max-sm:text-[9px] max-sm:tracking-[0.06em]">
+            kocak.io // archive node<span className="max-[23rem]:hidden"> [0x9F4]</span>
           </span>
         </div>
         <div className="telemetry-tag hud-mono hidden items-center gap-2 border-[#9d4edd]/30 lg:flex">
@@ -73,7 +73,7 @@ export default function HudHeader() {
 
         <button
           type="button"
-          className="telemetry-tag flex cursor-pointer items-center gap-1.5 border-[#9d4edd]/30"
+          className="telemetry-tag relative flex cursor-pointer items-center gap-1.5 border-[#9d4edd]/30 pointer-coarse:after:absolute pointer-coarse:after:-inset-3"
           title="Modulate Frequency Array"
           aria-pressed={modulated}
           onClick={() => setModulated((value) => !value)}

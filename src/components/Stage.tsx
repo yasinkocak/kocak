@@ -26,7 +26,7 @@ export default function Stage() {
   return (
     <>
       <main className="relative z-30 flex w-full flex-1 flex-col items-center justify-center">
-        <div className="mb-4 flex items-center gap-4 text-center opacity-70">
+        <div className="mb-4 flex items-center gap-4 text-center opacity-70 max-sm:mb-10 short:mb-7">
           <div className="hud-mono flex items-center gap-1.5 text-[9px]">
             <span className="inline-block h-1.5 w-1.5 rounded-xs bg-[#ffb703]" />
             <span className="text-white/80">
@@ -45,7 +45,7 @@ export default function Stage() {
 
         <button
           type="button"
-          className="mt-8 flex cursor-pointer flex-col items-center gap-1.5 opacity-60 transition-opacity duration-500 hover:opacity-100"
+          className="mt-8 max-sm:mt-8 short:mt-5 pointer-coarse:p-2 flex cursor-pointer flex-col items-center gap-1.5 opacity-60 transition-opacity duration-500 hover:opacity-100"
           onClick={openDimension}
         >
           <span className="flex items-center gap-2">
@@ -55,7 +55,8 @@ export default function Stage() {
             </span>
           </span>
           <span className="hud-mono text-[8px] tracking-wider text-white/40">
-            CLICK PORTAL OR PRESS SPACEBAR
+            <span className="pointer-coarse:hidden">CLICK PORTAL OR PRESS SPACEBAR</span>
+            <span className="hidden pointer-coarse:inline">TAP THE PORTAL</span>
           </span>
         </button>
       </main>

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Phones in landscape and other very low viewports. */
+@custom-variant short (@media (max-height: 500px));
+
 /* The Stitch design was authored against Tailwind v3; pin the values that changed in v4. */
 @theme {
   --color-cyan-400: #22d3ee;
@@ -282,6 +285,42 @@
   }
   .portal-letter-container:hover .recursive-circle:nth-child(3) {
     transform: scale(1.6) rotate(90deg);
+  }
+
+  /*
+   * Phones. The design only defines a desktop size, so here the portal keeps the
+   * same proportions by expressing its border and rings relative to the wordmark.
+   */
+  @media (width < 40rem), (max-height: 500px) {
+    .portal-donut-body {
+      border-width: 0.18em;
+    }
+
+    .hud-ring-1 {
+      inset: -0.07em;
+    }
+    .hud-ring-2 {
+      inset: -0.13em;
+    }
+    .hud-ring-3 {
+      inset: -0.18em;
+    }
+
+    .portal-aperture-label {
+      top: calc(-0.18em - 14px);
+    }
+  }
+
+  @media (width < 40rem) {
+    .hero-wordmark {
+      font-size: 26vw;
+    }
+  }
+
+  @media (max-height: 500px) {
+    .hero-wordmark {
+      font-size: min(16vw, 30vh);
+    }
   }
 
   .dimension-overlay {
