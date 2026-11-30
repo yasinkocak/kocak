@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePointer } from "@/hooks/usePointer";
+import { OPEN_TERMINAL } from "@/lib/site";
 
 const BARS = [
   { height: 6, color: "#c77dff" },
@@ -39,7 +40,11 @@ export default function HudHeader() {
   return (
     <header className="relative z-40 flex w-full flex-wrap items-start justify-between gap-4 max-sm:gap-2">
       <div data-nosnippet="" className="flex items-center gap-3">
-        <div className="telemetry-tag flex items-center gap-2 border-[#9d4edd]/30 max-sm:px-2">
+        <button
+          type="button"
+          className="telemetry-tag relative flex items-center gap-2 border-[#9d4edd]/30 max-sm:px-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-3"
+          onClick={() => window.dispatchEvent(new Event(OPEN_TERMINAL))}
+        >
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ffb703] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ffb703]" />
@@ -47,7 +52,7 @@ export default function HudHeader() {
           <span className="hud-mono font-bold tracking-widest whitespace-nowrap text-white max-sm:text-[9px] max-sm:tracking-[0.06em]">
             kocak.io // archive node<span className="max-[23rem]:hidden"> [0x9F4]</span>
           </span>
-        </div>
+        </button>
         <div className="telemetry-tag hud-mono hidden items-center gap-2 border-[#9d4edd]/30 lg:flex">
           <span className="text-white/40">STATUS:</span>
           <span className="font-semibold tracking-wider text-[#ffb703]">SYNCHRONIZED</span>

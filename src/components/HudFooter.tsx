@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useLayer } from "@/hooks/useLayer";
 import { usePointer } from "@/hooks/usePointer";
+import { layerLabel } from "@/lib/layer";
 
 function utcTimecode(now: Date) {
   const pad = (value: number) => String(value).padStart(2, "0");
@@ -10,6 +12,7 @@ function utcTimecode(now: Date) {
 }
 
 export default function HudFooter() {
+  const layer = useLayer();
   const coords = useRef<HTMLSpanElement>(null);
   const timecode = useRef<HTMLSpanElement>(null);
 
@@ -34,7 +37,7 @@ export default function HudFooter() {
     <footer className="relative z-40 flex w-full flex-wrap items-end justify-between gap-3 short:flex-nowrap">
       <div className="flex items-center gap-3">
         <div data-nosnippet="" className="telemetry-tag hud-mono border-[#9d4edd]/30 font-medium whitespace-nowrap text-white">
-          layer 01 / ∞
+          layer {layerLabel(layer)} / ∞
         </div>
         <div data-nosnippet="" className="telemetry-tag hud-mono hidden items-center gap-1.5 border-[#9d4edd]/30 text-white/50 sm:flex short:hidden">
           <span className="h-1 w-1 rounded-full bg-[#c77dff]" />
