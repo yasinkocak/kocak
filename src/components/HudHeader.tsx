@@ -38,7 +38,7 @@ export default function HudHeader() {
 
   return (
     <header className="relative z-40 flex w-full flex-wrap items-start justify-between gap-4 max-sm:gap-2">
-      <div className="flex items-center gap-3">
+      <div data-nosnippet="" className="flex items-center gap-3">
         <div className="telemetry-tag flex items-center gap-2 border-[#9d4edd]/30 max-sm:px-2">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ffb703] opacity-75" />
@@ -54,7 +54,7 @@ export default function HudHeader() {
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div data-nosnippet="" className="flex items-center gap-3">
         <div className="telemetry-tag hud-mono hidden items-center gap-3 border-[#9d4edd]/30 sm:flex">
           <div>
             <span className="text-white/40">NEURAL_SYNC:</span>{" "}

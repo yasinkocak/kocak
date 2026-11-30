@@ -6,8 +6,8 @@ import { usePointer } from "@/hooks/usePointer";
 
 function Glyph({ tag, children }: { tag: string; children: string }) {
   return (
-    <span className="char-split">
-      <span className="char-glyph-tag" aria-hidden>
+    <span className="char-split" aria-hidden>
+      <span className="char-glyph-tag">
         {tag}
       </span>
       {children}
@@ -16,7 +16,7 @@ function Glyph({ tag, children }: { tag: string; children: string }) {
 }
 
 export default function Wordmark({ onOpen }: { onOpen: () => void }) {
-  const ref = useRef<HTMLHeadingElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   usePointer(({ x, y }) => {
     if (ref.current) {
@@ -26,13 +26,15 @@ export default function Wordmark({ onOpen }: { onOpen: () => void }) {
 
   return (
     <div className="relative flex items-center justify-center">
-      <h1 ref={ref} className="hero-wordmark tracking-tighter">
+      {/* The visual wordmark mixes letters with decoration, so the heading is plain text. */}
+      <h1 className="sr-only">Kocak</h1>
+      <div ref={ref} className="hero-wordmark tracking-tighter" data-nosnippet="">
         <Glyph tag="01//K">K</Glyph>
         <Portal onOpen={onOpen} />
         <Glyph tag="03//C">C</Glyph>
         <Glyph tag="04//A">A</Glyph>
         <Glyph tag="05//K">K</Glyph>
-      </h1>
+      </div>
     </div>
   );
 }

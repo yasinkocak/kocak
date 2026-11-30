@@ -33,10 +33,10 @@ export default function HudFooter() {
   return (
     <footer className="relative z-40 flex w-full flex-wrap items-end justify-between gap-3 short:flex-nowrap">
       <div className="flex items-center gap-3">
-        <div className="telemetry-tag hud-mono border-[#9d4edd]/30 font-medium whitespace-nowrap text-white">
+        <div data-nosnippet="" className="telemetry-tag hud-mono border-[#9d4edd]/30 font-medium whitespace-nowrap text-white">
           layer 01 / ∞
         </div>
-        <div className="telemetry-tag hud-mono hidden items-center gap-1.5 border-[#9d4edd]/30 text-white/50 sm:flex short:hidden">
+        <div data-nosnippet="" className="telemetry-tag hud-mono hidden items-center gap-1.5 border-[#9d4edd]/30 text-white/50 sm:flex short:hidden">
           <span className="h-1 w-1 rounded-full bg-[#c77dff]" />
           <span>
             TEMPORAL ANCHOR: <span className="text-[#ffb703]/90">2027.04.18</span>
@@ -52,7 +52,7 @@ export default function HudFooter() {
         </a>
       </div>
 
-      <div className="telemetry-tag hud-mono flex items-center gap-3 border-[#9d4edd]/30 text-right whitespace-nowrap max-sm:gap-2 max-sm:text-[9px] max-sm:tracking-[0.08em]">
+      <div data-nosnippet="" className="telemetry-tag hud-mono flex items-center gap-3 border-[#9d4edd]/30 text-right whitespace-nowrap max-sm:gap-2 max-sm:text-[9px] max-sm:tracking-[0.08em]">
         <span className="hidden text-white/40 md:inline short:hidden">EXP. REF: 2027.ART.009</span>
         <span className="hidden text-[#9d4edd]/40 md:inline short:hidden">•</span>
         <span ref={coords} className="text-white/70">

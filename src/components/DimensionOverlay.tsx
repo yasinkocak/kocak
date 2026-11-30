@@ -21,6 +21,7 @@ export default function DimensionOverlay({ open, onClose }: { open: boolean; onC
         open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
       }`}
       role="dialog"
+      data-nosnippet=""
       aria-modal="true"
       aria-labelledby="dimension-title"
       inert={!open}
