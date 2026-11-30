@@ -46,7 +46,7 @@ export default function HudFooter() {
           href="https://www.lastmod.ai"
           target="_blank"
           rel="noopener"
-          className="telemetry-tag hud-mono cursor-pointer border-[#9d4edd]/30 whitespace-nowrap text-white/70 underline underline-offset-2 transition-colors hover:text-[#ffb703]"
+          className="telemetry-tag hud-mono cursor-pointer border-[#9d4edd]/30 whitespace-nowrap text-white/70 transition-colors hover:text-[#ffb703]"
         >
           ai visibility
         </a>
