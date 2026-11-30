@@ -42,6 +42,14 @@ export default function HudFooter() {
             TEMPORAL ANCHOR: <span className="text-[#ffb703]/90">2027.04.18</span>
           </span>
         </div>
+        <a
+          href="https://www.lastmod.ai"
+          target="_blank"
+          rel="noopener"
+          className="telemetry-tag hud-mono cursor-pointer border-[#9d4edd]/30 whitespace-nowrap text-white/70 underline underline-offset-2 transition-colors hover:text-[#ffb703]"
+        >
+          ai visibility
+        </a>
       </div>
 
       <div className="telemetry-tag hud-mono flex items-center gap-3 border-[#9d4edd]/30 text-right whitespace-nowrap max-sm:gap-2 max-sm:text-[9px] max-sm:tracking-[0.08em]">
